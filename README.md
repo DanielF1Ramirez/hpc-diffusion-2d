@@ -64,6 +64,17 @@ Smoke validation:
 - checks expected output file presence,
 - removes temporary artifacts under `results/.smoke_validation`.
 
+Run deterministic cross-path correctness check (tiny input, direct sequential vs OpenMP file comparison):
+```bash
+sh tests/deterministic_correctness.sh
+```
+
+Deterministic test:
+- builds both paths with `gcc`,
+- compares selected sequential/OpenMP snapshots byte-for-byte,
+- validates expected tiny-grid values,
+- removes temporary artifacts under `results/.test_validation`.
+
 ## Lightweight Benchmark Scaffold
 
 Run:

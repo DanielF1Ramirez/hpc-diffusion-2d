@@ -33,6 +33,11 @@
 - Step 6 completed: finalized top-level publication documentation:
   - `README.md` now includes professional project narrative, structure, usage flow, and artifact policy.
   - `CONTRIBUTING.md` now defines contribution workflow, validation expectations, and PR checklist.
+- Deterministic correctness test step completed:
+  - Added `tests/deterministic_correctness.sh` for tiny-input sequential vs OpenMP output comparison.
+  - The test compares selected output snapshots byte-for-byte and validates expected deterministic values.
+  - `README.md` now documents how to run the deterministic correctness test.
+  - `.gitignore` now excludes temporary deterministic test artifacts.
 
 ## Validation Performed
 - `gcc --version` (toolchain check): passed.
@@ -65,6 +70,10 @@
 - Step 6 fast local validation:
   - Documentation presence checks passed for updated sections in `README.md` and `CONTRIBUTING.md`.
   - `git diff --check` passed (no whitespace errors).
+- Deterministic correctness step fast local validation:
+  - `C:\\Program Files\\Git\\bin\\sh.exe -n tests/deterministic_correctness.sh`: passed.
+  - `C:\\Program Files\\Git\\bin\\sh.exe tests/deterministic_correctness.sh`: passed.
+  - Temporary directories `build-test-correctness` and `results/.test_validation` were removed automatically after validation.
 
 ## Scope Boundaries
 - `Makefile` remains untouched.
@@ -72,4 +81,4 @@
 - No repository structure changes were made.
 
 ## Next Expected Work
-- Next: add minimal test scaffolding in `tests/` (non-benchmark correctness checks for small deterministic inputs).
+- Next: add optional lightweight CI extension to run deterministic correctness tests in addition to smoke validation.

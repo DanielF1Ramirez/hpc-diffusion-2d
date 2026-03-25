@@ -14,6 +14,7 @@ diffusion_step_*.csv
 difusion_paralela_step_*.csv
 results/.smoke_validation/
 results/.benchmark_tmp/
+results/.test_validation/
 results/benchmarks/benchmark_summary.csv
 results/benchmarks/benchmark_summary.md
 
