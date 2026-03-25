@@ -1,52 +1,72 @@
 # hpc-diffusion-2d
 
-2D diffusion HPC project with separate sequential and OpenMP implementations.
+Professional HPC-focused repository for a 2D diffusion simulation with two explicit execution paths:
+- sequential baseline (`src/sequential`)
+- OpenMP parallel implementation (`src/openmp`)
 
-## Build (Step 2 baseline)
+The project emphasizes reproducible builds, lightweight validation, and summary-only benchmark reporting.
+
+## Problem Scope
+
+This repository models temperature diffusion in a 2D plate with an explicit finite-difference time-stepping scheme.
+It is organized to support:
+- numerical clarity,
+- sequential vs OpenMP comparison,
+- reproducible local and CI validation.
+
+## Repository Layout
+
+- `src/sequential/`: sequential baseline solver
+- `src/openmp/`: OpenMP-enabled solver
+- `src/common/`: shared code location (currently minimal)
+- `scripts/`: build, smoke validation, and lightweight benchmark scaffolding
+- `results/`: summary artifacts and results policy
+- `docs/`: project context and migration status
+- `.github/workflows/`: CI scaffold
+
+## Build
 
 ### Requirements
 - CMake 3.16+
 - C compiler (GCC/Clang/MSVC)
-- OpenMP support (for the OpenMP target)
+- OpenMP runtime/toolchain support (for OpenMP target)
+- POSIX shell for helper scripts (`sh`)
 
-### Configure and build
+### CMake commands
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_OPENMP=ON
 cmake --build build --config Release
 ```
 
-Build outputs are generated in `build/bin`:
+Expected binaries in `build/bin`:
 - `diffusion_sequential`
 - `diffusion_openmp` (when `BUILD_OPENMP=ON`)
 
-### Reproducible helper script
+### Reproducible helper
 ```bash
 sh scripts/build.sh
 ```
 
-## Smoke Validation (Step 3 baseline)
+## Fast Validation
 
-Run a fast local smoke check (tiny 2x2 input, no benchmark workload):
-
+Run smoke validation with tiny deterministic input:
 ```bash
 sh scripts/smoke_test.sh
 ```
 
-Optional: pass a custom build directory if binaries are not in `build/bin`.
-
+Optional custom build directory:
 ```bash
 sh scripts/smoke_test.sh build-custom
 ```
 
-The smoke script:
-- runs both sequential and OpenMP executables,
-- verifies expected output files are produced,
-- removes temporary validation files under `results/.smoke_validation`.
+Smoke validation:
+- executes sequential and OpenMP binaries,
+- checks expected output file presence,
+- removes temporary artifacts under `results/.smoke_validation`.
 
-## Lightweight Benchmark Scaffold (Step 4 baseline)
+## Lightweight Benchmark Scaffold
 
-Run a tiny benchmark scaffold that keeps runtime and output size minimal:
-
+Run:
 ```bash
 sh scripts/run_benchmarks.sh
 ```
@@ -55,19 +75,22 @@ Optional:
 - custom output directory: `sh scripts/run_benchmarks.sh results/benchmarks`
 - custom build directory: `sh scripts/run_benchmarks.sh results/benchmarks build-bench`
 
-Artifacts generated:
+Generated summary artifacts:
 - `results/benchmarks/benchmark_summary.csv`
 - `results/benchmarks/benchmark_summary.md`
 
-Notes:
-- this workflow compiles sequential and OpenMP paths separately,
-- it uses tiny deterministic input (`w=2, h=2, dx=1, dy=1`),
-- it is intended as reproducible scaffolding, not final performance reporting.
+This scaffold is intentionally minimal and reproducible. It is not intended as final large-scale performance reporting.
 
-## CI (Step 5 baseline)
+## CI
 
-GitHub Actions workflow: `.github/workflows/ci.yml`
+Workflow: `.github/workflows/ci.yml`
 
-The workflow runs on push and pull request, and performs:
-- reproducible build with `sh scripts/build.sh build-ci`,
-- fast smoke validation with `sh scripts/smoke_test.sh build-ci`.
+On `push` and `pull_request`, CI runs:
+- `sh scripts/build.sh build-ci`
+- `sh scripts/smoke_test.sh build-ci`
+
+## Artifact Policy
+
+- Avoid committing heavy raw outputs (large CSV dumps, binaries, temporary build folders).
+- Keep only lightweight reproducible summaries for benchmark reporting.
+- See `results/README.md` for result-storage policy.

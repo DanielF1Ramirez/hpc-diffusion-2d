@@ -30,6 +30,9 @@
   - CI executes `sh scripts/build.sh build-ci` to build sequential and OpenMP targets.
   - CI executes `sh scripts/smoke_test.sh build-ci` for fast runtime smoke validation.
   - `README.md` now documents the CI baseline workflow.
+- Step 6 completed: finalized top-level publication documentation:
+  - `README.md` now includes professional project narrative, structure, usage flow, and artifact policy.
+  - `CONTRIBUTING.md` now defines contribution workflow, validation expectations, and PR checklist.
 
 ## Validation Performed
 - `gcc --version` (toolchain check): passed.
@@ -59,6 +62,9 @@
   - `gcc -std=c11 -O2 -Wall -Wextra -fopenmp src/openmp/main.c src/openmp/difusion_lib.c -o build-step5/bin/diffusion_openmp.exe`: passed.
   - `C:\\Program Files\\Git\\bin\\sh.exe scripts/smoke_test.sh build-step5`: passed.
   - Temporary build directory `build-step5` was removed after validation.
+- Step 6 fast local validation:
+  - Documentation presence checks passed for updated sections in `README.md` and `CONTRIBUTING.md`.
+  - `git diff --check` passed (no whitespace errors).
 
 ## Scope Boundaries
 - `Makefile` remains untouched.
@@ -66,4 +72,4 @@
 - No repository structure changes were made.
 
 ## Next Expected Work
-- Step 6: complete top-level repository documentation for publication (professional README narrative, contribution guidance, and project usage flow).
+- Next: add minimal test scaffolding in `tests/` (non-benchmark correctness checks for small deterministic inputs).
