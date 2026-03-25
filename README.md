@@ -42,3 +42,24 @@ The smoke script:
 - runs both sequential and OpenMP executables,
 - verifies expected output files are produced,
 - removes temporary validation files under `results/.smoke_validation`.
+
+## Lightweight Benchmark Scaffold (Step 4 baseline)
+
+Run a tiny benchmark scaffold that keeps runtime and output size minimal:
+
+```bash
+sh scripts/run_benchmarks.sh
+```
+
+Optional:
+- custom output directory: `sh scripts/run_benchmarks.sh results/benchmarks`
+- custom build directory: `sh scripts/run_benchmarks.sh results/benchmarks build-bench`
+
+Artifacts generated:
+- `results/benchmarks/benchmark_summary.csv`
+- `results/benchmarks/benchmark_summary.md`
+
+Notes:
+- this workflow compiles sequential and OpenMP paths separately,
+- it uses tiny deterministic input (`w=2, h=2, dx=1, dy=1`),
+- it is intended as reproducible scaffolding, not final performance reporting.

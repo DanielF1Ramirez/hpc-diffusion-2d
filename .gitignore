@@ -1,0 +1,23 @@
+# Build artifacts
+/build/
+/build-*/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Raw simulation matrix dumps
+diffusion_step_*.csv
+difusion_paralela_step_*.csv
+results/.smoke_validation/
+results/.benchmark_tmp/
+results/benchmarks/benchmark_summary.csv
+results/benchmarks/benchmark_summary.md
+
+# Editor/OS noise
+*.log
+Thumbs.db
+.DS_Store

@@ -19,6 +19,12 @@
   - The smoke check verifies expected output files for both code paths.
   - Temporary files under `results/.smoke_validation` are removed automatically after the check.
   - `README.md` now documents smoke validation usage.
+- Step 4 completed: added output hygiene and lightweight benchmark/reporting scaffolding:
+  - `.gitignore` now excludes build outputs, raw simulation CSV dumps, and temporary validation folders.
+  - `.gitignore` also excludes generated benchmark summary artifacts to prevent noisy result commits.
+  - `scripts/run_benchmarks.sh` now provides a fast reproducible benchmark scaffold for sequential and OpenMP code paths.
+  - `README.md` now documents lightweight benchmark usage.
+  - `results/README.md` now defines a summary-only results policy.
 
 ## Validation Performed
 - `gcc --version` (toolchain check): passed.
@@ -36,6 +42,11 @@
   - `sh` was not available in PATH; smoke script executed with `C:\\Program Files\\Git\\bin\\sh.exe`.
   - `C:\\Program Files\\Git\\bin\\sh.exe scripts/smoke_test.sh build-step3`: passed.
   - Temporary build and smoke-output directories were removed after validation.
+- Step 4 fast local validation:
+  - `C:\\Program Files\\Git\\bin\\sh.exe -n scripts/run_benchmarks.sh`: passed.
+  - `C:\\Program Files\\Git\\bin\\sh.exe scripts/run_benchmarks.sh`: passed.
+  - Benchmark scaffold generated small summary files only and temporary directories were cleaned.
+  - Generated `results/benchmarks/benchmark_summary.csv` and `results/benchmarks/benchmark_summary.md` were removed after validation and are now git-ignored.
 
 ## Scope Boundaries
 - `Makefile` remains untouched.
@@ -43,4 +54,4 @@
 - No repository structure changes were made.
 
 ## Next Expected Work
-- Step 4: add output hygiene and lightweight benchmark/reporting scaffolding (ignore heavy artifacts, keep summarized results only).
+- Step 5: add a minimal CI workflow scaffold to compile both targets and run smoke validation quickly.
