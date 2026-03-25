@@ -23,3 +23,22 @@ Build outputs are generated in `build/bin`:
 ```bash
 sh scripts/build.sh
 ```
+
+## Smoke Validation (Step 3 baseline)
+
+Run a fast local smoke check (tiny 2x2 input, no benchmark workload):
+
+```bash
+sh scripts/smoke_test.sh
+```
+
+Optional: pass a custom build directory if binaries are not in `build/bin`.
+
+```bash
+sh scripts/smoke_test.sh build-custom
+```
+
+The smoke script:
+- runs both sequential and OpenMP executables,
+- verifies expected output files are produced,
+- removes temporary validation files under `results/.smoke_validation`.

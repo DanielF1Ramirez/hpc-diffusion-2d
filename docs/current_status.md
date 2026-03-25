@@ -14,6 +14,11 @@
   - `CMakeLists.txt` now builds `diffusion_sequential` and `diffusion_openmp`.
   - `scripts/build.sh` now provides a reproducible CMake configure/build command sequence.
   - `README.md` now documents minimal build requirements and commands.
+- Step 3 completed: added a lightweight smoke validation workflow:
+  - `scripts/smoke_test.sh` runs both executables with a tiny grid input (`w=2, h=2, dx=1, dy=1`).
+  - The smoke check verifies expected output files for both code paths.
+  - Temporary files under `results/.smoke_validation` are removed automatically after the check.
+  - `README.md` now documents smoke validation usage.
 
 ## Validation Performed
 - `gcc --version` (toolchain check): passed.
@@ -25,6 +30,12 @@
   - `gcc -std=c11 -O2 -Wall -Wextra src/sequential/main.c src/sequential/difusion_lib.c -o build-step2-direct/diffusion_sequential.exe`: passed.
   - `gcc -std=c11 -O2 -Wall -Wextra -fopenmp src/openmp/main.c src/openmp/difusion_lib.c -o build-step2-direct/diffusion_openmp.exe`: passed.
   - Temporary build artifacts were removed after validation.
+- Step 3 fast local validation:
+  - `gcc -std=c11 -O2 -Wall -Wextra src/sequential/main.c src/sequential/difusion_lib.c -o build-step3/bin/diffusion_sequential.exe`: passed.
+  - `gcc -std=c11 -O2 -Wall -Wextra -fopenmp src/openmp/main.c src/openmp/difusion_lib.c -o build-step3/bin/diffusion_openmp.exe`: passed.
+  - `sh` was not available in PATH; smoke script executed with `C:\\Program Files\\Git\\bin\\sh.exe`.
+  - `C:\\Program Files\\Git\\bin\\sh.exe scripts/smoke_test.sh build-step3`: passed.
+  - Temporary build and smoke-output directories were removed after validation.
 
 ## Scope Boundaries
 - `Makefile` remains untouched.
@@ -32,4 +43,4 @@
 - No repository structure changes were made.
 
 ## Next Expected Work
-- Step 3: add a lightweight smoke validation path (small grid / few steps) without generating large output files.
+- Step 4: add output hygiene and lightweight benchmark/reporting scaffolding (ignore heavy artifacts, keep summarized results only).
