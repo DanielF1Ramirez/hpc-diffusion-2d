@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Toolchain info
+        run: |
+          gcc --version
+          cmake --version
+
+      - name: Build sequential and OpenMP targets
+        run: sh scripts/build.sh build-ci
+
+      - name: Run smoke validation
+        run: sh scripts/smoke_test.sh build-ci

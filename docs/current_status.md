@@ -25,6 +25,11 @@
   - `scripts/run_benchmarks.sh` now provides a fast reproducible benchmark scaffold for sequential and OpenMP code paths.
   - `README.md` now documents lightweight benchmark usage.
   - `results/README.md` now defines a summary-only results policy.
+- Step 5 completed: added a minimal CI scaffold:
+  - `.github/workflows/ci.yml` now runs on push and pull request.
+  - CI executes `sh scripts/build.sh build-ci` to build sequential and OpenMP targets.
+  - CI executes `sh scripts/smoke_test.sh build-ci` for fast runtime smoke validation.
+  - `README.md` now documents the CI baseline workflow.
 
 ## Validation Performed
 - `gcc --version` (toolchain check): passed.
@@ -47,6 +52,13 @@
   - `C:\\Program Files\\Git\\bin\\sh.exe scripts/run_benchmarks.sh`: passed.
   - Benchmark scaffold generated small summary files only and temporary directories were cleaned.
   - Generated `results/benchmarks/benchmark_summary.csv` and `results/benchmarks/benchmark_summary.md` were removed after validation and are now git-ignored.
+- Step 5 fast local validation:
+  - `C:\\Program Files\\Git\\bin\\sh.exe -n scripts/build.sh`: passed.
+  - `C:\\Program Files\\Git\\bin\\sh.exe -n scripts/smoke_test.sh`: passed.
+  - `gcc -std=c11 -O2 -Wall -Wextra src/sequential/main.c src/sequential/difusion_lib.c -o build-step5/bin/diffusion_sequential.exe`: passed.
+  - `gcc -std=c11 -O2 -Wall -Wextra -fopenmp src/openmp/main.c src/openmp/difusion_lib.c -o build-step5/bin/diffusion_openmp.exe`: passed.
+  - `C:\\Program Files\\Git\\bin\\sh.exe scripts/smoke_test.sh build-step5`: passed.
+  - Temporary build directory `build-step5` was removed after validation.
 
 ## Scope Boundaries
 - `Makefile` remains untouched.
@@ -54,4 +66,4 @@
 - No repository structure changes were made.
 
 ## Next Expected Work
-- Step 5: add a minimal CI workflow scaffold to compile both targets and run smoke validation quickly.
+- Step 6: complete top-level repository documentation for publication (professional README narrative, contribution guidance, and project usage flow).

@@ -63,3 +63,11 @@ Notes:
 - this workflow compiles sequential and OpenMP paths separately,
 - it uses tiny deterministic input (`w=2, h=2, dx=1, dy=1`),
 - it is intended as reproducible scaffolding, not final performance reporting.
+
+## CI (Step 5 baseline)
+
+GitHub Actions workflow: `.github/workflows/ci.yml`
+
+The workflow runs on push and pull request, and performs:
+- reproducible build with `sh scripts/build.sh build-ci`,
+- fast smoke validation with `sh scripts/smoke_test.sh build-ci`.
