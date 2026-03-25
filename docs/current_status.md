@@ -10,16 +10,26 @@
 - Sequential baseline was migrated from `HPC/Secuencial`.
 - OpenMP implementation was migrated from `HPC/Paralelo2.0` (selected as the most mature parallel variant).
 - Only source/header files were migrated; no binaries, object files, or CSV outputs were imported.
+- Step 2 completed: added a minimal reproducible build configuration:
+  - `CMakeLists.txt` now builds `diffusion_sequential` and `diffusion_openmp`.
+  - `scripts/build.sh` now provides a reproducible CMake configure/build command sequence.
+  - `README.md` now documents minimal build requirements and commands.
 
 ## Validation Performed
 - `gcc --version` (toolchain check): passed.
 - `gcc -std=c11 -Wall -Wextra -fsyntax-only src/sequential/main.c src/sequential/difusion_lib.c`: passed.
 - `gcc -std=c11 -Wall -Wextra -fopenmp -fsyntax-only src/openmp/main.c src/openmp/difusion_lib.c`: passed.
+- `cmake -S . -B build-step2 -DCMAKE_BUILD_TYPE=Release -DBUILD_OPENMP=ON`: not executable in this environment (`cmake` not installed).
+- `cmake --build build-step2 --config Release`: not executable in this environment (`cmake` not installed).
+- Fallback fast build checks:
+  - `gcc -std=c11 -O2 -Wall -Wextra src/sequential/main.c src/sequential/difusion_lib.c -o build-step2-direct/diffusion_sequential.exe`: passed.
+  - `gcc -std=c11 -O2 -Wall -Wextra -fopenmp src/openmp/main.c src/openmp/difusion_lib.c -o build-step2-direct/diffusion_openmp.exe`: passed.
+  - Temporary build artifacts were removed after validation.
 
 ## Scope Boundaries
-- No build-system changes yet (`CMakeLists.txt` and `Makefile` remain untouched).
+- `Makefile` remains untouched.
 - No benchmark runs and no long simulations were executed.
 - No repository structure changes were made.
 
 ## Next Expected Work
-- Step 2: add a minimal reproducible build configuration for separate sequential and OpenMP executables.
+- Step 3: add a lightweight smoke validation path (small grid / few steps) without generating large output files.
