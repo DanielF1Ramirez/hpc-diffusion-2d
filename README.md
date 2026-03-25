@@ -92,6 +92,14 @@ Generated summary artifacts:
 
 This scaffold is intentionally minimal and reproducible. It is not intended as final large-scale performance reporting.
 
+Generate a lightweight report from benchmark summary data:
+```bash
+python scripts/plot_results.py
+```
+
+Default report output:
+- `results/figures/benchmark_report.md`
+
 ## CI
 
 Workflow: `.github/workflows/ci.yml`
@@ -99,6 +107,7 @@ Workflow: `.github/workflows/ci.yml`
 On `push` and `pull_request`, CI runs:
 - `sh scripts/build.sh build-ci`
 - `sh scripts/smoke_test.sh build-ci`
+- `sh tests/deterministic_correctness.sh build-ci`
 
 ## Artifact Policy
 

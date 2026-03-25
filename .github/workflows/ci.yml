@@ -23,3 +23,6 @@ jobs:
 
       - name: Run smoke validation
         run: sh scripts/smoke_test.sh build-ci
+
+      - name: Run deterministic correctness validation
+        run: sh tests/deterministic_correctness.sh build-ci
