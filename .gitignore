@@ -17,6 +17,7 @@ results/.benchmark_tmp/
 results/.test_validation/
 results/benchmarks/benchmark_summary.csv
 results/benchmarks/benchmark_summary.md
+results/figures/benchmark_report.md
 
 # Editor/OS noise
 *.log
