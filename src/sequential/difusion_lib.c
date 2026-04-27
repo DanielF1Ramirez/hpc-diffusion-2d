@@ -1,13 +1,27 @@
 #include "difusion_lib.h"
 
 SimParams *create_sim_params(double w, double h, double dx, double dy) {
+    if (w <= 0 || h <= 0 || dx <= 0 || dy <= 0) {
+        return NULL;
+    }
+
     SimParams *params = (SimParams *)malloc(sizeof(SimParams));
+    if (!params) {
+        return NULL;
+    }
+
     params->w = w;
     params->h = h;
     params->dx = dx;
     params->dy = dy;
     params->nx = (int)(w / dx);
     params->ny = (int)(h / dy);
+
+    if (params->nx <= 0 || params->ny <= 0) {
+        free(params);
+        return NULL;
+    }
+
     params->dx2 = dx * dx;
     params->dy2 = dy * dy;
     params->dt = params->dx2 * params->dy2 / (2.0 * D * (params->dx2 + params->dy2));
@@ -19,21 +33,42 @@ void free_sim_params(SimParams *params) {
 }
 
 Matrix *create_matrix(int rows, int cols) {
+    if (rows <= 0 || cols <= 0) {
+        return NULL;
+    }
+
     Matrix *mat = (Matrix *)malloc(sizeof(Matrix));
+    if (!mat) {
+        return NULL;
+    }
+
     mat->rows = rows;
     mat->cols = cols;
+
+    double *data_block = (double *)malloc(rows * cols * sizeof(double));
     mat->data = (double **)malloc(rows * sizeof(double *));
 
+    if (!data_block || !mat->data) {
+        free(data_block);
+        free(mat->data);
+        free(mat);
+        return NULL;
+    }
+
     for (int i = 0; i < rows; i++) {
-        mat->data[i] = (double *)malloc(cols * sizeof(double));
+        mat->data[i] = &data_block[i * cols];
     }
 
     return mat;
 }
 
 void free_matrix(Matrix *mat) {
-    for (int i = 0; i < mat->rows; i++) {
-        free(mat->data[i]);
+    if (!mat) {
+        return;
+    }
+
+    if (mat->data) {
+        free(mat->data[0]);
     }
     free(mat->data);
     free(mat);

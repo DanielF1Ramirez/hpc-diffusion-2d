@@ -16,8 +16,8 @@ case "${BUILD_DIR_INPUT}" in
     *) BUILD_DIR="${REPO_ROOT}/${BUILD_DIR_INPUT}" ;;
 esac
 
-if ! command -v gcc >/dev/null 2>&1; then
-    echo "Error: gcc was not found in PATH." >&2
+if ! command -v cmake >/dev/null 2>&1; then
+    echo "Error: cmake was not found in PATH." >&2
     exit 1
 fi
 
@@ -33,16 +33,8 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-# Build both targets explicitly to preserve separate code paths.
-gcc -std=c11 -O2 -Wall -Wextra \
-    "${REPO_ROOT}/src/sequential/main.c" \
-    "${REPO_ROOT}/src/sequential/difusion_lib.c" \
-    -o "${BIN_DIR}/diffusion_sequential.exe"
-
-gcc -std=c11 -O2 -Wall -Wextra -fopenmp \
-    "${REPO_ROOT}/src/openmp/main.c" \
-    "${REPO_ROOT}/src/openmp/difusion_lib.c" \
-    -o "${BIN_DIR}/diffusion_openmp.exe"
+cmake -S "${REPO_ROOT}" -B "${BUILD_DIR}" -DCMAKE_BUILD_TYPE=Release -DBUILD_OPENMP=ON
+cmake --build "${BUILD_DIR}" --config Release
 
 resolve_exe() {
     base_name="$1"

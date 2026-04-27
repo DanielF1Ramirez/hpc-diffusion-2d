@@ -35,14 +35,43 @@ int main(void) {
     }
 
     SimParams *params = create_sim_params(w, h, dx, dy);
+    if (!params) {
+        fprintf(stderr, "Error: failed to create valid simulation parameters\n");
+        return EXIT_FAILURE;
+    }
 
     printf("\nComputed parameters:\n");
     printf("Grid points in x (nx): %d\n", params->nx);
     printf("Grid points in y (ny): %d\n", params->ny);
     printf("Time step (dt): %.8f\n", params->dt);
 
+    if (params->nx > 1000 || params->ny > 1000) {
+        printf("\nWarning: very large grid (%d x %d).\n", params->nx, params->ny);
+        printf("This may consume significant memory. Continue? (y/n): ");
+
+        char answer;
+        if (scanf(" %c", &answer) != 1) {
+            fprintf(stderr, "Error reading response\n");
+            free_sim_params(params);
+            return EXIT_FAILURE;
+        }
+
+        if (answer != 'y' && answer != 'Y') {
+            printf("Simulation canceled.\n");
+            free_sim_params(params);
+            return EXIT_SUCCESS;
+        }
+    }
+
     Matrix *u0 = create_matrix(params->nx, params->ny);
     Matrix *u = create_matrix(params->nx, params->ny);
+    if (!u0 || !u) {
+        fprintf(stderr, "Error: failed to allocate simulation matrices\n");
+        free_matrix(u0);
+        free_matrix(u);
+        free_sim_params(params);
+        return EXIT_FAILURE;
+    }
 
     double start_time = omp_get_wtime();
 

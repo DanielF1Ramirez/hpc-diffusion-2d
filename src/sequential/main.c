@@ -11,35 +11,39 @@ int main(void) {
     double dy;
 
     printf("Enter plate width (w): ");
-    if (scanf("%lf", &w) != 1) {
+    if (scanf("%lf", &w) != 1 || w <= 0) {
         fprintf(stderr, "Error: invalid input for w\n");
         return EXIT_FAILURE;
     }
 
     printf("Enter plate height (h): ");
-    if (scanf("%lf", &h) != 1) {
+    if (scanf("%lf", &h) != 1 || h <= 0) {
         fprintf(stderr, "Error: invalid input for h\n");
         return EXIT_FAILURE;
     }
 
     printf("Enter x step (dx): ");
-    if (scanf("%lf", &dx) != 1) {
+    if (scanf("%lf", &dx) != 1 || dx <= 0) {
         fprintf(stderr, "Error: invalid input for dx\n");
         return EXIT_FAILURE;
     }
 
     printf("Enter y step (dy): ");
-    if (scanf("%lf", &dy) != 1) {
+    if (scanf("%lf", &dy) != 1 || dy <= 0) {
         fprintf(stderr, "Error: invalid input for dy\n");
         return EXIT_FAILURE;
     }
 
     SimParams *params = create_sim_params(w, h, dx, dy);
+    if (!params) {
+        fprintf(stderr, "Error: failed to create valid simulation parameters\n");
+        return EXIT_FAILURE;
+    }
 
     printf("\nComputed parameters:\n");
     printf("Grid points in x (nx): %d\n", params->nx);
     printf("Grid points in y (ny): %d\n", params->ny);
-    printf("Time step (dt): %.6f\n", params->dt);
+    printf("Time step (dt): %.8f\n", params->dt);
 
     if (params->nx > 1000 || params->ny > 1000) {
         printf("\nWarning: very large grid (%d x %d).\n", params->nx, params->ny);
@@ -61,24 +65,39 @@ int main(void) {
 
     Matrix *u0 = create_matrix(params->nx, params->ny);
     Matrix *u = create_matrix(params->nx, params->ny);
+    if (!u0 || !u) {
+        fprintf(stderr, "Error: failed to allocate simulation matrices\n");
+        free_matrix(u0);
+        free_matrix(u);
+        free_sim_params(params);
+        return EXIT_FAILURE;
+    }
 
     clock_t start = clock();
 
     initialize_conditions(u0, params);
-    copy_matrix(u0, u);
 
     int steps_to_save[] = {0, 10, 50, 100};
+    int num_saves = sizeof(steps_to_save) / sizeof(steps_to_save[0]);
     int total_steps = 101;
     const char *output_prefix = "diffusion";
 
-    for (int step = 0; step < total_steps; ++step) {
-        time_step(u0, u, params);
-        copy_matrix(u, u0);
+    if (is_in_list(steps_to_save, num_saves, 0)) {
+        printf("Saving initial state (step 0)...\n");
+        save_csv(u0, 0, output_prefix);
+    }
 
-        if (is_in_list(steps_to_save, 4, step)) {
-            printf("Saving step %d\n", step);
+    copy_matrix(u0, u);
+
+    for (int step = 1; step < total_steps; ++step) {
+        time_step(u0, u, params);
+
+        if (is_in_list(steps_to_save, num_saves, step)) {
+            printf("Saving state at step %d...\n", step);
             save_csv(u, step, output_prefix);
         }
+
+        copy_matrix(u, u0);
     }
 
     clock_t end = clock();
