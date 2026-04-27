@@ -1,46 +1,39 @@
 # Project Context
 
-## Repository name
-hpc-diffusion-2d
+## Repository Identity
 
-## Source material
-Reference source folders:
-- `~/OneDrive/Documentos/ProyectosGitHub/HPC/Secuencial`
-- `~/OneDrive/Documentos/ProyectosGitHub/HPC/Paralelo`
-- `~/OneDrive/Documentos/ProyectosGitHub/HPC/Paralelo2.0`
+`hpc-diffusion-2d` is a scientific computing repository centered on a 2D heat diffusion simulation in C.
 
-## Project summary
-This repository professionalizes a numerical diffusion simulation project that compares a sequential implementation with OpenMP-based parallel versions.
+## Project Goal
 
-## Expected repository purpose
-The repository should present:
-- the mathematical problem
-- the numerical approach
-- the sequential baseline
-- the OpenMP parallelization strategy
-- benchmark-oriented results
+The repository exists to present a clear sequential baseline and an OpenMP parallel implementation for the same diffusion problem, together with a small validation and benchmarking workflow suitable for technical review.
 
-## Expected repository structure
-- `docs/`
-- `src/sequential/`
-- `src/openmp/`
-- `src/common/`
-- `include/`
-- `scripts/`
-- `results/`
-- `tests/`
+## Technical Scope
 
-## Migration priorities
-1. Use the most mature parallel version as the main OpenMP implementation.
-2. Keep the sequential version as the baseline.
-3. Remove heavy CSV outputs and binaries from version control.
-4. Add build and benchmark scripts.
-5. Document speedup, efficiency, and numerical behavior.
+The current repository scope is intentionally narrow:
 
-## Working constraints
-- Do not commit large generated result files.
-- Prefer summarized benchmark outputs and figures.
-- Keep the repository buildable with simple commands.
+- explicit finite-difference diffusion update,
+- two execution paths for comparison,
+- reproducible compilation,
+- lightweight benchmark summary generation,
+- GitHub-ready documentation and CI.
 
-## Completion target
-A portfolio-ready HPC repository showing clear scientific computing structure, reproducible compilation, and benchmark reporting.
+## Design Intent
+
+The codebase favors:
+
+- numerical readability over abstraction-heavy design,
+- explicit separation between sequential and OpenMP implementations,
+- small reproducible scripts instead of complex orchestration,
+- summary-only outputs instead of heavy raw result storage.
+
+## Reserved Structure
+
+Some directories are intentionally retained for future extension:
+
+- `include/` for shared public headers if a common interface is introduced,
+- `src/common/` for shared implementation code if duplication is later reduced,
+- `notebooks/experiments/` for optional exploratory analysis outside the build,
+- `data/sample/` for small reproducible sample inputs if external data becomes necessary.
+
+These directories are not required for the current build or validation flow.

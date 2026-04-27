@@ -1,53 +1,44 @@
-# Current Status
+# Release Status
 
 ## Snapshot
-- Last updated: 2026-03-25
-- Branch state: local tree contains review-stage updates not yet committed.
-- Project phase: publication-ready baseline with reproducible build, smoke checks, deterministic cross-path check, lightweight benchmarking/reporting, and CI.
 
-## Completed Work
-- Solver migration and separation:
-  - `src/sequential/*` baseline.
-  - `src/openmp/*` OpenMP path.
-- Reproducible build and validation:
-  - `CMakeLists.txt`, `scripts/build.sh`
-  - `scripts/smoke_test.sh`
-  - `tests/deterministic_correctness.sh`
-- Lightweight benchmark/report flow:
-  - `scripts/run_benchmarks.sh`
-  - `scripts/plot_results.py` (CSV summary -> markdown report)
-  - `results/README.md` and `data/README.md` policies.
-- CI baseline:
-  - `.github/workflows/ci.yml` runs build + smoke + deterministic correctness.
-- Publication docs:
-  - `README.md`, `CONTRIBUTING.md` (README CI commands aligned with workflow).
-- Artifact hygiene:
-  - `.gitignore` excludes build outputs, temporary validation folders, raw CSV dumps, and Python cache files.
+- Repository: `hpc-diffusion-2d`
+- State: professional publication baseline
+- Focus: reproducible build, lightweight validation, deterministic cross-path checking, and minimal benchmark/report support
 
-## Stable Modules
-- Core simulation modules: `src/sequential/*`, `src/openmp/*`
-- Build/validation scripts: `scripts/build.sh`, `scripts/smoke_test.sh`, `tests/deterministic_correctness.sh`
-- Benchmark/report scripts: `scripts/run_benchmarks.sh`, `scripts/plot_results.py`
-- CI: `.github/workflows/ci.yml`
-- Docs baseline: `README.md`, `CONTRIBUTING.md`, `results/README.md`, `docs/project_context.md`
+## Implemented Components
 
-## Remaining Gaps
-- Critical gaps before publish: none identified.
-- Optional improvements:
-  - Add a non-empty `Makefile` wrapper for teams that require `make` entry points.
-  - Extend correctness tests beyond tiny deterministic input.
-  - Optionally emit a real figure (PNG/SVG) from `scripts/plot_results.py` if dependencies are accepted later.
+- Sequential solver in `src/sequential/`
+- OpenMP solver in `src/openmp/`
+- CMake build definition in `CMakeLists.txt`
+- Build helper in `scripts/build.sh`
+- Smoke validation in `scripts/smoke_test.sh`
+- Deterministic correctness check in `tests/deterministic_correctness.sh`
+- Lightweight benchmark scaffold in `scripts/run_benchmarks.sh`
+- Markdown reporting helper in `scripts/plot_results.py`
+- GitHub Actions workflow in `.github/workflows/ci.yml`
 
-## Latest Fast Validation
-- `python -m py_compile scripts/plot_results.py`: passed.
-- `sh -n scripts/run_benchmarks.sh`: passed.
-- `sh scripts/run_benchmarks.sh`: passed (tiny deterministic run).
-- `python scripts/plot_results.py --input results/benchmarks/benchmark_summary.csv --output results/.benchmark_tmp/benchmark_report.md`: passed.
+## Validation Model
 
-## Deferred Technical Decisions
-- Keep script-first (`gcc` + shell) validation flow vs strict CMake-only execution path.
-- Keep benchmark summary files git-ignored vs commit selected summaries per release tag.
-- Maintain empty `Makefile` vs minimal forwarding implementation to CMake targets.
+The repository is intentionally validated through fast, reproducible commands:
 
-## Exact Next Recommended Step
-- Run one final GitHub-side CI verification on a push/PR and then publish the repository.
+- build both targets,
+- execute a tiny smoke case,
+- compare deterministic sequential/OpenMP outputs,
+- generate lightweight benchmark summaries,
+- render a markdown report from benchmark CSV data.
+
+## Known Limits
+
+- Benchmark data is intentionally small and not suitable as a final performance claim.
+- Test coverage is focused on deterministic correctness and workflow stability rather than a large matrix of numerical cases.
+- Reserved directories such as `include/` and `src/common/` are documented for future extensibility, but they are not required by the current build.
+
+## Publication Checklist
+
+The repository is considered ready for professional delivery when:
+
+- the documented commands run successfully in a POSIX-compatible shell environment,
+- CI remains aligned with the documented workflow,
+- no generated artifacts are tracked,
+- documentation reflects the real repository structure and limits.
