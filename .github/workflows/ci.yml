@@ -7,16 +7,22 @@ on:
   pull_request:
 
 jobs:
-  build-and-smoke:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
       - name: Toolchain info
         run: |
           gcc --version
           cmake --version
+          python3 --version
 
       - name: Build sequential and OpenMP targets
         run: sh scripts/build.sh build-ci
@@ -25,4 +31,10 @@ jobs:
         run: sh scripts/smoke_test.sh build-ci
 
       - name: Run deterministic correctness validation
-        run: sh tests/deterministic_correctness.sh build-ci
+        run: sh tests/deterministic_correctness.sh build-test-ci
+
+      - name: Run lightweight benchmark scaffold
+        run: sh scripts/run_benchmarks.sh results/benchmarks build-bench-ci
+
+      - name: Generate benchmark markdown report
+        run: python3 scripts/plot_results.py
